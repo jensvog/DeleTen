@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "DeleTen",
+    "slug": "deleten",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "de.jensvog.deleten"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFC917",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "de.jensvog.deleten"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-image",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "DeleTen shows you a few random photos each day and moves the ones you swipe left to Recently Deleted.",
+          "savePhotosPermission": false,
+          "granularPermissions": [
+            "photo"
+          ],
+          "preventAutomaticLimitedAccessAlert": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ]
+    ],
+    "scheme": "deleten"
+  }
+}
