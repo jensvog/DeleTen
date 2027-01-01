@@ -28,7 +28,7 @@ export function Celebration({ session, stats, reminder }: Props) {
       </View>
       <Text style={styles.note}>
         {deleted > 0 && 'Changed your mind? Look in Recently Deleted in the Photos app. '}
-        {reminder ? `Next reminder at ${reminder}.` : 'See you tomorrow.'}
+        {reminder ? `Next reminder tomorrow at ${reminder}.` : 'See you tomorrow.'}
       </Text>
       <Confetti />
     </View>

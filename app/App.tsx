@@ -88,6 +88,16 @@ function Main() {
     return () => sub.remove();
   }, [refresh]);
 
+  // Runs on launch, when a reminder setting changes, and when a round is finished or a new one starts.
+  const { reminderOn, hour, minute, amount } = data?.settings ?? {};
+  const doneDay = data?.session && S.phase(data.session) === 'done' ? data.session.day : null;
+  useEffect(() => {
+    if (reminderOn === undefined || hour === undefined || minute === undefined || amount === undefined) return;
+    syncReminder({ reminderOn, hour, minute, amount }, doneDay).catch((e) =>
+      console.warn('Could not schedule the reminder', e),
+    );
+  }, [reminderOn, hour, minute, amount, doneDay]);
+
   const start = async () => {
     const p = await requestPermissionsAsync(false, ['photo']);
     if (p.granted || p.accessPrivileges === 'limited') {
@@ -103,7 +113,6 @@ function Main() {
     const before = latest.current;
     if (!before) return;
     update({ settings });
-    syncReminder(settings).catch((e) => console.warn('Could not schedule the reminder', e));
     if (settings.amount !== before.settings.amount && before.session) {
       const library = await loadLibrary();
       // Read again: the user may have tapped another amount while the library was loading.

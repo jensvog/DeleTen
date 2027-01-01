@@ -30,7 +30,7 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test test/session.test.ts"
+    "test": "node --experimental-strip-types --test test/*.test.ts"
   },
   "private": true
 }

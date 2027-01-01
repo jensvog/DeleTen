@@ -90,6 +90,9 @@ export function SettingsSheet({ visible, settings, onChange, onClose }: Props) {
             </View>
           )}
         </View>
+        {settings.reminderOn && (
+          <Text style={styles.hint}>You won’t be reminded on days you’ve already finished.</Text>
+        )}
         {blocked && (
           <Pressable accessibilityRole="button" onPress={() => Linking.openSettings()}>
             <Text style={styles.hint}>
