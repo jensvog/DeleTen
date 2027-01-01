@@ -3,7 +3,7 @@
 Ten random photos a day. Swipe left to delete, right to keep.
 
 - `app/` – the app (Expo SDK 58, React Native, TypeScript), one codebase for iOS and Android
-- `website/` – static product page; open `index.html` or upload the folder to any web host
+- `docs/` – static product page, published with GitHub Pages at https://jensvog.github.io/DeleTen/
 
 ## Build for iPhone
 
